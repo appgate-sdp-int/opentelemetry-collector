@@ -892,6 +892,16 @@ func TestCurvePreferences(t *testing.T) {
 
 	tests := []testCase{
 		{
+			name:             "default-nil",
+			preferences:      nil,
+			expectedCurveIDs: nil,
+		},
+		{
+			name:             "default-empty",
+			preferences:      []string{},
+			expectedCurveIDs: nil,
+		},
+		{
 			name:             "P521",
 			preferences:      []string{"P521"},
 			expectedCurveIDs: []tls.CurveID{tls.CurveP521},
@@ -941,7 +951,11 @@ func TestCurvePreferences(t *testing.T) {
 			config, err := tlsSetting.LoadTLSConfig(context.Background())
 			if test.expectedErr == "" {
 				require.NoError(t, err)
-				require.ElementsMatchf(t, test.expectedCurveIDs, config.CurvePreferences, "expected %v, got %v", test.expectedCurveIDs, config.CurvePreferences)
+				if test.expectedCurveIDs == nil {
+					require.Nil(t, config.CurvePreferences)
+				} else {
+					require.ElementsMatchf(t, test.expectedCurveIDs, config.CurvePreferences, "expected %v, got %v", test.expectedCurveIDs, config.CurvePreferences)
+				}
 			} else {
 				require.ErrorContains(t, err, test.expectedErr)
 			}

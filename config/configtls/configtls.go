@@ -151,21 +151,17 @@ func (c Config) loadTLSConfig() (*tls.Config, error) {
 		return nil, err
 	}
 
-	allowedCurves := slices.Collect(maps.Values(tlsCurveTypes))
-	curvePreferences := make([]tls.CurveID, 0, len(c.CurvePreferences))
-	for _, curve := range c.CurvePreferences {
-		curveID, ok := tlsCurveTypes[curve]
-		if !ok {
-			return nil, fmt.Errorf("invalid curve type: %s. Expected values are %s", curveID, allowedCurves)
+	var curvePreferences []tls.CurveID
+	if len(c.CurvePreferences) > 0 {
+		allowedCurves := slices.Collect(maps.Values(tlsCurveTypes))
+		curvePreferences = make([]tls.CurveID, 0, len(c.CurvePreferences))
+		for _, curve := range c.CurvePreferences {
+			curveID, ok := tlsCurveTypes[curve]
+			if !ok {
+				return nil, fmt.Errorf("invalid curve type: %s. Expected values are %s", curveID, allowedCurves)
+			}
+			curvePreferences = append(curvePreferences, curveID)
 		}
-		curvePreferences = append(curvePreferences, curveID)
-	}
-
-	// If no curve preferences were explicitly specified in the configuration, use
-	// the ones we allow. This helps in particular with FIPS builds where not all curves
-	// are allowed.
-	if len(curvePreferences) == 0 {
-		curvePreferences = allowedCurves
 	}
 
 	return &tls.Config{
