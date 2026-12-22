@@ -12,6 +12,9 @@ var tlsCurveTypes = map[string]tls.CurveID{
 	"P384": tls.CurveP384,
 	"P521": tls.CurveP521,
 
+	"SecP256r1MLKEM768":  tls.SecP256r1MLKEM768,
+	"SecP384r1MLKEM1024": tls.SecP384r1MLKEM1024,
+
 	// The following X25519 curves are not available in FIPS mode, so we remove them from the map.
 	// See also https://cs.opensource.google/go/go/+/refs/tags/go1.24.6:src/crypto/ecdh/x25519.go
 	//"X25519": tls.X25519,

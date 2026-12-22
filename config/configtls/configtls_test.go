@@ -917,6 +917,11 @@ func TestCurvePreferences(t *testing.T) {
 			expectedCurveIDs: []tls.CurveID{tls.CurveP256, tls.CurveP521},
 		},
 		{
+			name:             "SecP-MLKEM-hybrids",
+			preferences:      []string{"SecP384r1MLKEM1024", "SecP256r1MLKEM768", "P384"},
+			expectedCurveIDs: []tls.CurveID{tls.SecP384r1MLKEM1024, tls.SecP256r1MLKEM768, tls.CurveP384},
+		},
+		{
 			name:             "invalid-curve",
 			preferences:      []string{"P25223236"},
 			expectedCurveIDs: []tls.CurveID{},
